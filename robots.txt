@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seongmoon1218.github.io/feedtools-kr/sitemap.xml

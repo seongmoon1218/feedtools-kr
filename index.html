@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeedTools — Product Feed Validation, Catalog Audits &amp; Local Website Audits</title>
+<meta name="description" content="Public-data checks for online stores: a 34-rule Google Merchant Center / Meta product feed validator and auto-fix, Shopify &amp; WooCommerce catalog audits, and local business website audits. Free guides and Apify / RapidAPI tools.">
+<link rel="canonical" href="https://seongmoon1218.github.io/feedtools-kr/">
+<meta property="og:title" content="FeedTools — Public-data checks for online stores">
+<meta property="og:description" content="Product feed validation (34 rules + safe auto-fix), Shopify / WooCommerce catalog audits, local website audits, and practical guides.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seongmoon1218.github.io/feedtools-kr/">
+<meta name="theme-color" content="#2F4858">
+<style>
+  :root{
+    --hanji:#F4EBDD; --ink:#22313A; --indigo:#2F4858; --red:#C2543C; --pine:#5E6B4B;
+    --card:#FBF6EC; --line:#DCCFB8; --muted:#5B6670;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--hanji); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+    line-height:1.65; font-size:17px;
+  }
+  header{
+    padding:56px 20px 40px; border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(circle at 85% 20%, rgba(194,84,60,.10), transparent 42%),
+      radial-gradient(circle at 10% 85%, rgba(47,72,88,.10), transparent 46%),
+      repeating-linear-gradient(90deg, rgba(47,72,88,.035) 0 2px, transparent 2px 46px);
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px}
+  .brand{display:flex; align-items:center; gap:14px}
+  .seal{
+    width:46px; height:46px; border:2px solid var(--red); border-radius:6px;
+    display:flex; align-items:center; justify-content:center; color:var(--red);
+    font-family:Georgia,"Nanum Myeongjo",serif; font-weight:700; font-size:13px; letter-spacing:.5px;
+  }
+  h1{font-family:Georgia,"Nanum Myeongjo",serif; font-size:clamp(30px,5vw,44px); line-height:1.18; margin:22px 0 10px; color:var(--indigo); font-weight:600}
+  .lead{font-size:19px; max-width:720px; margin:0}
+  nav{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px}
+  nav a{
+    text-decoration:none; color:var(--indigo); border:1px solid var(--line); background:var(--card);
+    padding:7px 14px; border-radius:999px; font-size:15px;
+  }
+  nav a:hover{border-color:var(--indigo)}
+  main{padding:8px 0 30px}
+  section{padding:38px 0 10px}
+  h2{font-family:Georgia,"Nanum Myeongjo",serif; color:var(--indigo); font-size:27px; margin:0 0 6px; font-weight:600}
+  .sub{color:var(--muted); margin:0 0 22px; font-size:16px}
+  .grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px;
+    display:flex; flex-direction:column;
+  }
+  .card h3{margin:0 0 6px; font-size:18.5px; color:var(--indigo); font-family:Georgia,"Nanum Myeongjo",serif; font-weight:600}
+  .card p{margin:0 0 10px; font-size:15.5px}
+  .price{margin:0 0 12px; font-size:14.5px; color:var(--muted)}
+  .links{margin-top:auto; display:flex; flex-wrap:wrap; gap:12px; font-size:15px}
+  a{color:var(--indigo)}
+  a:hover{color:var(--red)}
+  .links a{font-weight:600}
+  ol.guides{list-style:none; padding:0; margin:0; display:grid; gap:12px}
+  ol.guides li{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:8px; padding:14px 16px}
+  ol.guides a{font-weight:600; text-decoration:none; font-size:16.5px}
+  ol.guides a:hover{text-decoration:underline}
+  ol.guides span{display:block; color:var(--muted); font-size:14.5px; margin-top:2px}
+  footer{border-top:1px solid var(--line); padding:26px 20px 40px; color:var(--muted); font-size:14.5px}
+  footer p{margin:6px 0}
+  .small{font-size:13.5px; color:var(--muted)}
+  @media (prefers-color-scheme: dark){
+    body{background:#1d262c; color:#e9e2d4}
+    :root{--card:#26323a; --line:#3b4a54; --muted:#a9b4bc; --hanji:#1d262c}
+    header{background:radial-gradient(circle at 85% 20%, rgba(194,84,60,.16), transparent 42%), radial-gradient(circle at 10% 85%, rgba(47,72,88,.30), transparent 46%)}
+    h1,h2,.card h3{color:#dfe8ee}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">FT</div>
+      <strong style="letter-spacing:.06em; color:var(--indigo)">FEEDTOOLS</strong>
+    </div>
+    <h1>Public-data checks for online stores</h1>
+    <p class="lead">A 34-rule Google Merchant Center / Meta product feed validator with safe auto-fix, Shopify &amp; WooCommerce catalog audits, and local business website audits — with plain-English guides you can use on their own.</p>
+    <nav aria-label="Sections">
+      <a href="#tools">Tools</a>
+      <a href="#guides">Guides</a>
+      <a href="#printables">Korean study printables</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="tools">
+    <div class="wrap">
+      <h2>Tools</h2>
+      <p class="sub">Apify Actors and a RapidAPI endpoint. Pay only for what you run.</p>
+      <div class="grid">
+
+        <article class="card">
+          <h3>Product Feed Validator &amp; Auto-Fix</h3>
+          <p>Validate a CSV, TSV or JSON product feed against Google Merchant Center / Meta product data rules, get a severity-ranked issue report, and download a safely auto-fixed CSV. 34 rules, including GTIN check digits, price format and availability values. Never invents missing data.</p>
+          <p class="price">$0.002 per product validated + $0.05 per report · 1,000 products = $2.05</p>
+          <div class="links">
+            <a href="https://apify.com/feedtools-kr/product-feed-validator">Apify Actor</a>
+            <a href="https://apify.com/feedtools-kr/product-feed-validator/examples/google-merchant-center-4-product-demo-validation">4-product demo task</a>
+            <a href="https://rapidapi.com/seongmoon1218/api/product-feed-validator1">RapidAPI</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Shopify &amp; WooCommerce Catalog Auditor</h3>
+          <p>Audit any public Shopify or WooCommerce storefront from its own catalog feed — no login, no API keys. Returns a 0–100 Catalog Health Score, ranked issues with plain-English fixes, price and stock summary, and change detection between runs.</p>
+          <p class="price">First 25 audited stores per run free on the Apify free plan, then $0.004 per store</p>
+          <div class="links">
+            <a href="https://apify.com/feedtools-kr/shopify-woocommerce-catalog-auditor">Apify Actor</a>
+            <a href="https://github.com/seongmoon1218/shopify-woocommerce-catalog-auditor">GitHub README</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Local Business Website Audit</h3>
+          <p>Audit a local business homepage for SEO basics, mobile, security headers and public contact paths, and turn it into a prioritized lead list with a 0–100 Lead Quality Score. Reads the homepage plus up to three Contact/About pages.</p>
+          <p class="price">First 25 audited sites per run free on the Apify free plan, then $0.004 per site</p>
+          <div class="links">
+            <a href="https://apify.com/feedtools-kr/local-business-website-audit">Apify Actor</a>
+            <a href="https://github.com/seongmoon1218/local-business-website-audit">GitHub README</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="wrap">
+      <h2>Guides on DEV Community</h2>
+      <p class="sub">Checklists and code you can run without any of the tools above.</p>
+      <ol class="guides">
+        <li>
+          <a href="https://dev.to/seongmoon1218/google-merchant-center-meta-product-feed-checklist-34-rules-and-safe-auto-fixes-csv-tsv-json-4can">Google Merchant Center &amp; Meta product feed checklist: 34 rules and safe auto-fixes (CSV, TSV, JSON)</a>
+          <span>The rule-by-rule checklist, safe auto-fixes vs. what never to automate, and a short Python script for the first checks.</span>
+        </li>
+        <li>
+          <a href="https://dev.to/seongmoon1218/shopify-woocommerce-catalog-data-quality-check-in-5-minutes-no-login-no-api-keys-4eg2">Shopify &amp; WooCommerce catalog data quality check in 5 minutes — no login, no API keys</a>
+          <span>Eight catalog problems that quietly cost Google Shopping clicks and how to check any public storefront feed.</span>
+        </li>
+        <li>
+          <a href="https://dev.to/seongmoon1218/local-business-website-seo-contact-audit-in-5-minutes-no-login-no-api-keys-1el0">Local business website SEO &amp; contact audit in 5 minutes — no login, no API keys</a>
+          <span>15 things to look at first on a local business homepage, with curl commands and a lead scoring model.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="printables">
+    <div class="wrap">
+      <h2>Korean study printables</h2>
+      <p class="sub">Print-at-home Korean learning materials from the same studio.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>First Steps in Hangul</h3>
+          <p>28-page printable Korean alphabet workbook: all 40 letters with stroke-order diagrams and tracing grids, a 140-syllable builder chart, batchim guide and 3 quizzes. $4.99 instant download.</p>
+          <div class="links">
+            <a href="https://payhip.com/b/xcoiV">Payhip</a>
+            <a href="https://seongmoon.gumroad.com">Gumroad</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Everyday Korean Survival Kit</h3>
+          <p>120 travel phrases across 10 chapters, 60 cut-out flashcards and 12 show-and-point cards — printable PDF, works offline. $5.99 instant download.</p>
+          <div class="links">
+            <a href="https://payhip.com/b/fzxg0">Payhip</a>
+            <a href="https://ko-fi.com/feedtools">Ko-fi</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>FeedTools — by Seongmoon Studio.</p>
+    <p class="small">Actors and pricing live on Apify and RapidAPI. This page is a static index; it collects no data and sets no cookies.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "FeedTools — public-data checks for online stores",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Product Feed Validator & Auto-Fix", "url": "https://apify.com/feedtools-kr/product-feed-validator"},
+    {"@type": "ListItem", "position": 2, "name": "Shopify & WooCommerce Catalog Auditor", "url": "https://apify.com/feedtools-kr/shopify-woocommerce-catalog-auditor"},
+    {"@type": "ListItem", "position": 3, "name": "Local Business Website Audit", "url": "https://apify.com/feedtools-kr/local-business-website-audit"},
+    {"@type": "ListItem", "position": 4, "name": "Product Feed Validator API on RapidAPI", "url": "https://rapidapi.com/seongmoon1218/api/product-feed-validator1"},
+    {"@type": "ListItem", "position": 5, "name": "Google Merchant Center & Meta product feed checklist: 34 rules and safe auto-fixes (CSV, TSV, JSON)", "url": "https://dev.to/seongmoon1218/google-merchant-center-meta-product-feed-checklist-34-rules-and-safe-auto-fixes-csv-tsv-json-4can"},
+    {"@type": "ListItem", "position": 6, "name": "Shopify & WooCommerce catalog data quality check in 5 minutes", "url": "https://dev.to/seongmoon1218/shopify-woocommerce-catalog-data-quality-check-in-5-minutes-no-login-no-api-keys-4eg2"},
+    {"@type": "ListItem", "position": 7, "name": "Local business website SEO & contact audit in 5 minutes", "url": "https://dev.to/seongmoon1218/local-business-website-seo-contact-audit-in-5-minutes-no-login-no-api-keys-1el0"},
+    {"@type": "ListItem", "position": 8, "name": "First Steps in Hangul", "url": "https://payhip.com/b/xcoiV"},
+    {"@type": "ListItem", "position": 9, "name": "Everyday Korean Survival Kit", "url": "https://payhip.com/b/fzxg0"}
+  ]
+}
+</script>
+</body>
+</html>
