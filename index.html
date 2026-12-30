@@ -3,13 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FeedTools — Product Feed Validation, Catalog Audits &amp; Local Website Audits</title>
-<meta name="description" content="Public-data checks for online stores: a 34-rule Google Merchant Center / Meta product feed validator and auto-fix, Shopify &amp; WooCommerce catalog audits, and local business website audits. Free guides and Apify / RapidAPI tools.">
+<title>FeedTools — Korean Heritage Art, Hangul Printables &amp; Product Feed Validation</title>
+<meta name="description" content="Korean art prints, Lunar New Year gifts, Hangul printables, product feed validator and catalog audits: a 34-rule Google Merchant Center / Meta product feed validator with safe auto-fix, Shopify &amp; WooCommerce catalog audits, and local business website audits.">
 <link rel="canonical" href="https://seongmoon1218.github.io/feedtools-kr/">
-<meta property="og:title" content="FeedTools — Public-data checks for online stores">
-<meta property="og:description" content="Product feed validation (34 rules + safe auto-fix), Shopify / WooCommerce catalog audits, local website audits, and practical guides.">
+<meta property="og:site_name" content="FeedTools">
+<meta property="og:title" content="FeedTools — Korean Heritage Art, Hangul Printables &amp; Product Feed Validation">
+<meta property="og:description" content="Korean heritage art prints and 2027 Lunar New Year gifts, printable Hangul study kits, plus a 34-rule product feed validator and catalog audits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seongmoon1218.github.io/feedtools-kr/">
+<meta property="og:image" content="https://seongmoon1218.github.io/feedtools-kr/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FeedTools — Korean Heritage Art &amp; Lunar New Year Gifts: three Korean heritage paintings (cranes and pine, haetae guardian, lotus and koi)">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FeedTools — Korean Heritage Art, Hangul Printables &amp; Product Feed Validation">
+<meta name="twitter:description" content="Korean heritage art prints, printable Hangul study kits, and public-data checks for online stores.">
+<meta name="twitter:image" content="https://seongmoon1218.github.io/feedtools-kr/assets/og-cover.jpg">
 <meta name="theme-color" content="#2F4858">
 <style>
   :root{
@@ -66,6 +76,23 @@
   ol.guides a{font-weight:600; text-decoration:none; font-size:16.5px}
   ol.guides a:hover{text-decoration:underline}
   ol.guides span{display:block; color:var(--muted); font-size:14.5px; margin-top:2px}
+  .art-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-bottom:18px}
+  .art{
+    background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .art img{display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; background:#EFE4D0; border-bottom:1px solid var(--line)}
+  .art .body{padding:14px 16px 16px; display:flex; flex-direction:column; flex:1}
+  .art h3{margin:0 0 4px; font-size:18px; color:var(--indigo); font-family:Georgia,"Nanum Myeongjo",serif; font-weight:600; line-height:1.3}
+  .art p{margin:0 0 10px; font-size:14.5px}
+  .store-row{display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 14px; font-size:15px}
+  .store-row a{
+    text-decoration:none; border:1px solid var(--line); background:var(--card); border-radius:8px;
+    padding:8px 14px; font-weight:600;
+  }
+  .store-row a:hover{border-color:var(--indigo); color:var(--red)}
+  .store-row a span{display:block; font-weight:400; font-size:13px; color:var(--muted)}
+  .disclosure{margin:4px 0 0; font-size:13.5px; color:var(--muted)}
   footer{border-top:1px solid var(--line); padding:26px 20px 40px; color:var(--muted); font-size:14.5px}
   footer p{margin:6px 0}
   .small{font-size:13.5px; color:var(--muted)}
@@ -73,7 +100,7 @@
     body{background:#1d262c; color:#e9e2d4}
     :root{--card:#26323a; --line:#3b4a54; --muted:#a9b4bc; --hanji:#1d262c}
     header{background:radial-gradient(circle at 85% 20%, rgba(194,84,60,.16), transparent 42%), radial-gradient(circle at 10% 85%, rgba(47,72,88,.30), transparent 46%)}
-    h1,h2,.card h3{color:#dfe8ee}
+    h1,h2,.card h3,.art h3{color:#dfe8ee}
   }
 </style>
 </head>
@@ -85,11 +112,12 @@
       <strong style="letter-spacing:.06em; color:var(--indigo)">FEEDTOOLS</strong>
     </div>
     <h1>Public-data checks for online stores</h1>
-    <p class="lead">A 34-rule Google Merchant Center / Meta product feed validator with safe auto-fix, Shopify &amp; WooCommerce catalog audits, and local business website audits — with plain-English guides you can use on their own.</p>
+    <p class="lead">A 34-rule Google Merchant Center / Meta product feed validator with safe auto-fix, Shopify &amp; WooCommerce catalog audits, and local business website audits — alongside Korean heritage art prints and printable Hangul study kits from the same studio.</p>
     <nav aria-label="Sections">
       <a href="#tools">Tools</a>
+      <a href="#heritage">Korean heritage art</a>
+      <a href="#printables">Printables</a>
       <a href="#guides">Guides</a>
-      <a href="#printables">Korean study printables</a>
     </nav>
   </div>
 </header>
@@ -136,6 +164,110 @@
     </div>
   </section>
 
+  <section id="heritage">
+    <div class="wrap">
+      <h2>Korean Heritage Art &amp; 2027 Lunar New Year Gifts</h2>
+      <p class="sub">Three original Korean heritage illustrations — printed on demand as posters, art prints, tees, stickers, mugs and more through TeePublic, Zazzle and Spreadshop.</p>
+
+      <div class="art-grid">
+
+        <article class="art">
+          <img src="assets/art-cranes-pine-sumi.jpg" width="600" height="800" loading="lazy" alt="Korean sumi-e ink wash painting of two red-crowned cranes beside a gnarled pine tree on hanji paper">
+          <div class="body">
+            <h3>Cranes &amp; Pine — Sumi Ink Wash</h3>
+            <p>Two red-crowned cranes beside a gnarled pine tree, ink wash with subtle gold accents on warm hanji paper.</p>
+            <div class="links">
+              <a href="https://www.teepublic.com/t-shirt/104723165-korean-cranes-and-pine-tree-ink-wash">TeePublic</a>
+              <a href="https://www.zazzle.com/korean_cranes_and_pine_tree_ink_wash_poster-256350709922734825">Zazzle poster</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="art">
+          <img src="assets/art-haetae-waves-minhwa.jpg" width="600" height="800" loading="lazy" alt="Korean minhwa folk art illustration of a Haetae guardian among cobalt waves and five-colour dancheong clouds">
+          <div class="body">
+            <h3>Haetae Guardian — Minhwa Folk Art</h3>
+            <p>A noble Haetae guardian among swirling cobalt waves and five-colour dancheong clouds on ivory paper.</p>
+            <div class="links">
+              <a href="https://www.teepublic.com/t-shirt/104723653-korean-haetae-guardian-minhwa-folk-art">TeePublic</a>
+              <a href="https://www.zazzle.com/korean_haetae_guardian_minhwa_folk_art_poster-256242474741787152">Zazzle poster</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="art">
+          <img src="assets/art-lotus-koi-celadon.jpg" width="600" height="800" loading="lazy" alt="Korean celadon watercolour illustration of pink lotus flowers and two koi fish in translucent jade water">
+          <div class="body">
+            <h3>Lotus &amp; Koi — Celadon Watercolour</h3>
+            <p>Blooming pink lotus flowers and two koi fish gliding through translucent jade-green water.</p>
+            <div class="links">
+              <a href="https://www.teepublic.com/t-shirt/104724134-korean-lotus-and-koi-celadon-watercolor">TeePublic</a>
+              <a href="https://www.zazzle.com/korean_lotus_and_koi_celadon_watercolor_poster-256516929689549976">Zazzle poster</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="store-row">
+        <a href="https://www.teepublic.com/user/feedtools-kr">TeePublic — feedtools-kr<span>30 designs · tees, stickers, prints, mugs</span></a>
+        <a href="https://www.zazzle.com/store/feedtools_kr">Zazzle — feedtools_kr<span>33 products · matte posters from $16.65</span></a>
+        <a href="https://feedtools-kr.myspreadshop.com">Spreadshop — feedtools-kr<span>apparel, mugs, bags &amp; accessories</span></a>
+      </div>
+
+      <p class="disclosure">Original prompts &amp; curated Korean heritage artwork created with AI assistance.</p>
+    </div>
+  </section>
+
+  <section id="printables">
+    <div class="wrap">
+      <h2>Free Korean Travel &amp; Study Printables</h2>
+      <p class="sub">Print-at-home Korean learning materials from the same studio — start with the free show-and-point cards.</p>
+      <div class="grid">
+
+        <article class="card">
+          <h3>Free 10 Korean Taxi &amp; Cafe Show Cards</h3>
+          <p>10 essential show-and-point cards for taxis and cafes — 2-page A4 PDF with big Hangul, romanization, a plain-English "say it" tip and natural English. Free instant download.</p>
+          <p class="price">$0 · 2-page A4 PDF</p>
+          <div class="links">
+            <a href="https://seongmoon.gumroad.com/l/free-korean-show-cards">Gumroad</a>
+            <a href="https://payhip.com/b/6BGvd">Payhip</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>First Steps in Hangul</h3>
+          <p>28-page printable Korean alphabet workbook: all 40 letters with stroke-order diagrams and tracing grids, a 140-syllable builder chart, batchim guide, 40 everyday phrases and 3 quizzes, plus a 1-page cheat sheet. $4.99 instant download.</p>
+          <div class="links">
+            <a href="https://seongmoon.gumroad.com/l/first-steps-in-hangul">Gumroad</a>
+            <a href="https://payhip.com/b/xcoiV">Payhip</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Everyday Korean Survival Kit</h3>
+          <p>120 travel phrases across 10 chapters, 60 cut-out flashcards and 12 show-and-point &amp; allergy cards — printable PDF, works offline. $5.99 instant download.</p>
+          <div class="links">
+            <a href="https://seongmoon.gumroad.com/l/everyday-korean-survival-kit">Gumroad</a>
+            <a href="https://payhip.com/b/fzxg0">Payhip</a>
+            <a href="https://ko-fi.com/feedtools">Ko-fi</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Hangul Starter Bundle</h3>
+          <p>Both kits in one 63-page bundle: the First Steps in Hangul workbook plus the Everyday Korean Survival Kit — $7.99, 27% less than buying them separately ($10.98).</p>
+          <div class="links">
+            <a href="https://seongmoon.gumroad.com/l/hangul-starter-bundle">Gumroad</a>
+            <a href="https://payhip.com/b/lq5n2">Payhip</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="disclosure" style="margin-top:14px">More from the studio: <a href="https://seongmoon.gumroad.com">Gumroad store</a> · <a href="https://ko-fi.com/feedtools">Ko-fi</a> · <a href="https://koreansounds.itch.io">itch.io</a></p>
+    </div>
+  </section>
+
   <section id="guides">
     <div class="wrap">
       <h2>Guides on DEV Community</h2>
@@ -156,37 +288,12 @@
       </ol>
     </div>
   </section>
-
-  <section id="printables">
-    <div class="wrap">
-      <h2>Korean study printables</h2>
-      <p class="sub">Print-at-home Korean learning materials from the same studio.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>First Steps in Hangul</h3>
-          <p>28-page printable Korean alphabet workbook: all 40 letters with stroke-order diagrams and tracing grids, a 140-syllable builder chart, batchim guide and 3 quizzes. $4.99 instant download.</p>
-          <div class="links">
-            <a href="https://payhip.com/b/xcoiV">Payhip</a>
-            <a href="https://seongmoon.gumroad.com">Gumroad</a>
-          </div>
-        </article>
-        <article class="card">
-          <h3>Everyday Korean Survival Kit</h3>
-          <p>120 travel phrases across 10 chapters, 60 cut-out flashcards and 12 show-and-point cards — printable PDF, works offline. $5.99 instant download.</p>
-          <div class="links">
-            <a href="https://payhip.com/b/fzxg0">Payhip</a>
-            <a href="https://ko-fi.com/feedtools">Ko-fi</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p>FeedTools — by Seongmoon Studio.</p>
-    <p class="small">Actors and pricing live on Apify and RapidAPI. This page is a static index; it collects no data and sets no cookies.</p>
+    <p class="small">Tools, art prints and printables live on Apify, RapidAPI, TeePublic, Zazzle, Spreadshop, Gumroad, Payhip, Ko-fi and itch.io. This page is a static index; it collects no data and sets no cookies.</p>
   </div>
 </footer>
 
@@ -194,17 +301,28 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "FeedTools — public-data checks for online stores",
+  "name": "FeedTools — Korean heritage art, Hangul printables and public-data checks for online stores",
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Product Feed Validator & Auto-Fix", "url": "https://apify.com/feedtools-kr/product-feed-validator"},
     {"@type": "ListItem", "position": 2, "name": "Shopify & WooCommerce Catalog Auditor", "url": "https://apify.com/feedtools-kr/shopify-woocommerce-catalog-auditor"},
     {"@type": "ListItem", "position": 3, "name": "Local Business Website Audit", "url": "https://apify.com/feedtools-kr/local-business-website-audit"},
     {"@type": "ListItem", "position": 4, "name": "Product Feed Validator API on RapidAPI", "url": "https://rapidapi.com/seongmoon1218/api/product-feed-validator1"},
-    {"@type": "ListItem", "position": 5, "name": "Google Merchant Center & Meta product feed checklist: 34 rules and safe auto-fixes (CSV, TSV, JSON)", "url": "https://dev.to/seongmoon1218/google-merchant-center-meta-product-feed-checklist-34-rules-and-safe-auto-fixes-csv-tsv-json-4can"},
-    {"@type": "ListItem", "position": 6, "name": "Shopify & WooCommerce catalog data quality check in 5 minutes", "url": "https://dev.to/seongmoon1218/shopify-woocommerce-catalog-data-quality-check-in-5-minutes-no-login-no-api-keys-4eg2"},
-    {"@type": "ListItem", "position": 7, "name": "Local business website SEO & contact audit in 5 minutes", "url": "https://dev.to/seongmoon1218/local-business-website-seo-contact-audit-in-5-minutes-no-login-no-api-keys-1el0"},
-    {"@type": "ListItem", "position": 8, "name": "First Steps in Hangul", "url": "https://payhip.com/b/xcoiV"},
-    {"@type": "ListItem", "position": 9, "name": "Everyday Korean Survival Kit", "url": "https://payhip.com/b/fzxg0"}
+    {"@type": "ListItem", "position": 5, "name": "Korean Cranes and Pine Tree Ink Wash — TeePublic", "url": "https://www.teepublic.com/t-shirt/104723165-korean-cranes-and-pine-tree-ink-wash"},
+    {"@type": "ListItem", "position": 6, "name": "Korean Haetae Guardian Minhwa Folk Art — TeePublic", "url": "https://www.teepublic.com/t-shirt/104723653-korean-haetae-guardian-minhwa-folk-art"},
+    {"@type": "ListItem", "position": 7, "name": "Korean Lotus and Koi Celadon Watercolor — TeePublic", "url": "https://www.teepublic.com/t-shirt/104724134-korean-lotus-and-koi-celadon-watercolor"},
+    {"@type": "ListItem", "position": 8, "name": "Korean Cranes and Pine Tree Ink Wash Poster — Zazzle", "url": "https://www.zazzle.com/korean_cranes_and_pine_tree_ink_wash_poster-256350709922734825"},
+    {"@type": "ListItem", "position": 9, "name": "Korean Haetae Guardian Minhwa Folk Art Poster — Zazzle", "url": "https://www.zazzle.com/korean_haetae_guardian_minhwa_folk_art_poster-256242474741787152"},
+    {"@type": "ListItem", "position": 10, "name": "Korean Lotus and Koi Celadon Watercolor Poster — Zazzle", "url": "https://www.zazzle.com/korean_lotus_and_koi_celadon_watercolor_poster-256516929689549976"},
+    {"@type": "ListItem", "position": 11, "name": "TeePublic store — feedtools-kr", "url": "https://www.teepublic.com/user/feedtools-kr"},
+    {"@type": "ListItem", "position": 12, "name": "Zazzle store — feedtools_kr", "url": "https://www.zazzle.com/store/feedtools_kr"},
+    {"@type": "ListItem", "position": 13, "name": "Spreadshop — feedtools-kr", "url": "https://feedtools-kr.myspreadshop.com"},
+    {"@type": "ListItem", "position": 14, "name": "Free 10 Korean Taxi & Cafe Show Cards", "url": "https://seongmoon.gumroad.com/l/free-korean-show-cards"},
+    {"@type": "ListItem", "position": 15, "name": "First Steps in Hangul", "url": "https://seongmoon.gumroad.com/l/first-steps-in-hangul"},
+    {"@type": "ListItem", "position": 16, "name": "Everyday Korean Survival Kit", "url": "https://seongmoon.gumroad.com/l/everyday-korean-survival-kit"},
+    {"@type": "ListItem", "position": 17, "name": "Hangul Starter Bundle", "url": "https://seongmoon.gumroad.com/l/hangul-starter-bundle"},
+    {"@type": "ListItem", "position": 18, "name": "Google Merchant Center & Meta product feed checklist: 34 rules and safe auto-fixes (CSV, TSV, JSON)", "url": "https://dev.to/seongmoon1218/google-merchant-center-meta-product-feed-checklist-34-rules-and-safe-auto-fixes-csv-tsv-json-4can"},
+    {"@type": "ListItem", "position": 19, "name": "Shopify & WooCommerce catalog data quality check in 5 minutes", "url": "https://dev.to/seongmoon1218/shopify-woocommerce-catalog-data-quality-check-in-5-minutes-no-login-no-api-keys-4eg2"},
+    {"@type": "ListItem", "position": 20, "name": "Local business website SEO & contact audit in 5 minutes", "url": "https://dev.to/seongmoon1218/local-business-website-seo-contact-audit-in-5-minutes-no-login-no-api-keys-1el0"}
   ]
 }
 </script>
